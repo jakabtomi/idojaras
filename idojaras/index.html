@@ -1,0 +1,133 @@
+
+
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Időjárás Előrejelző</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>Időjárás Előrejelző</h1>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="city-input" placeholder="Város keresése...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                    <button id="location-btn" title="Helymeghatározás"><i class="fas fa-location-arrow"></i></button>
+                </div>
+                <div class="recent-searches" id="recent-searches">
+                    <span>Legutóbbi keresések:</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="current-weather-section">
+                <div class="city-info">
+                    <h2 id="city-name">Budapest</h2>
+                    <p id="current-date">2025. december 17.</p>
+                </div>
+                
+                <div class="current-weather-card">
+                    <div class="current-main">
+                        <div class="temperature">
+                            <span id="current-temp">15</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="weather-icon" id="current-icon">
+                        </div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <p id="weather-description">Napos</p>
+                        
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <i class="fas fa-thermometer-half"></i>
+                                <div>
+                                    <span class="label">Min/Max</span>
+                                    <span id="temp-min-max">12° / 18°</span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-tint"></i>
+                                <div>
+                                    <span class="label">Páratartalom</span>
+                                    <span id="humidity">65%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-wind"></i>
+                                <div>
+                                    <span class="label">Szél</span>
+                                    <span id="wind">12 km/h</span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-sun"></i>
+                                <div>
+                                    <span class="label">UV Index</span>
+                                    <span id="uv-index">6</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sun-times">
+                        <div class="sun-item">
+                            <i class="fas fa-sunrise"></i>
+                            <div>
+                                <span class="label">Napkelte</span>
+                                <span id="sunrise">06:45</span>
+                            </div>
+                        </div>
+                        <div class="sun-item">
+                            <i class="fas fa-sunset"></i>
+                            <div>
+                                <span class="label">Napnyugta</span>
+                                <span id="sunset">19:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alerts" id="alerts-container">
+                </div>
+            </div>
+            
+            <div class="forecast-section">
+                <h3>7 napos előrejelzés</h3>
+                <div class="forecast-container" id="forecast-container">
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="temperature-chart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>Időjárás adatok: <span id="api-source">OpenWeatherMap-ról szedtem.</span></p>
+            <p>Az ikonokat meg ai segítségével csináltam.</p>
+            <p>Frissítve: <span id="last-updated">15:30</span></p>
+        </footer>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
